@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CleanMark</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div class="brand-stack">
+            <span class="brand-name">CLEANMARK</span>
+            <a class="brand-by" href="https://digirevlabs.com" target="_blank" rel="noopener noreferrer">by DigiRevLabs</a>
+          </div>
+        </div>
+        <span class="badge" id="tokenBadge">READY</span>
+      </header>
+
+      <section class="page-card" id="pageCard">
+        <div class="page-title" id="pageTitle">Inspecting current tab...</div>
+        <div class="page-meta" id="pageMeta">100% offline • Zero AI tracking</div>
+      </section>
+
+      <section class="actions">
+        <button id="copyMdBtn" class="btn-primary" type="button">Copy Clean Markdown for AI</button>
+        <div class="action-row">
+          <button id="readerBtn" class="btn-secondary" type="button">Distraction-Free Reader</button>
+          <button id="downloadBtn" class="btn-secondary" type="button">Download .md</button>
+        </div>
+      </section>
+
+      <div id="statusMsg" class="status hidden" role="status" aria-live="polite"></div>
+
+      <section class="section">
+        <div class="section-title">MARKDOWN PREVIEW</div>
+        <pre id="mdPreview" class="preview">Loading clean article extract...</pre>
+      </section>
+
+      <section class="section">
+        <div class="section-title">EXPORT &amp; READER OPTIONS</div>
+        <div class="options-card">
+          <label class="toggle-row">
+            <span>Include YAML Frontmatter (Obsidian)</span>
+            <input type="checkbox" id="optFrontmatter" />
+          </label>
+          <label class="toggle-row">
+            <span>Keep Inline Links</span>
+            <input type="checkbox" id="optLinks" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Keep Image Markdown</span>
+            <input type="checkbox" id="optImages" checked />
+          </label>
+          <div class="theme-row">
+            <span>Reader Theme</span>
+            <div class="theme-pills" id="themePills">
+              <button type="button" data-theme="obsidian" class="pill active">Obsidian</button>
+              <button type="button" data-theme="paper" class="pill">Paper</button>
+              <button type="button" data-theme="sepia" class="pill">Sepia</button>
+              <button type="button" data-theme="nord" class="pill">Nord</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Alt+Shift+M · Alt+Shift+R</span>
+        <a class="footer-brand" href="https://digirevlabs.com" target="_blank" rel="noopener noreferrer">digirevlabs.com</a>
+      </footer>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
