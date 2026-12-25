@@ -1,0 +1,47 @@
+name: Package & Release CleanMark Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run unit tests & syntax checks
+        run: |
+          node --check background/service-worker.js
+          node --check content/page-bridge.js
+          node --check popup/popup.js
+          node --check shared/extractor.js
+          node --check shared/markdown.js
+          node --test tests/cleanmark.test.mjs
+
+      - name: Package Chrome Extension ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-0.1.0}"
+          chmod +x scripts/pack.sh
+          ./scripts/pack.sh "$VERSION"
+          shasum -a 256 "dist/cleanmark-${VERSION}.zip" > "dist/cleanmark-${VERSION}.zip.sha256"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/cleanmark-*.zip
+            dist/cleanmark-*.zip.sha256

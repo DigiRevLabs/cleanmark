@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CleanMark — Reader Mode & Copy as Markdown for AI",
   "short_name": "CleanMark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "1-click distraction-free reader mode and clean Markdown copier for ChatGPT, Claude, and Obsidian. 100% offline, zero tracking.",
   "permissions": [
     "activeTab",
@@ -44,3 +44,4 @@
     }
   }
 }
+
