@@ -267,7 +267,7 @@
     const shadow = host.attachShadow({ mode: 'open' });
     const pill = document.createElement('div');
     pill.textContent = text;
-    pill.style.cssText = 'background:#0b0e14;color:#f2f5fa;border:1px solid rgba(0,229,255,0.5);padding:10px 16px;border-radius:999px;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 12px 30px rgba(0,0,0,0.5);';
+    pill.style.cssText = 'background:#09090B;color:#FAFAFA;border:1px solid rgba(34,211,238,0.35);padding:9px 15px;border-radius:999px;font:500 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 10px 28px rgba(0,0,0,0.45);';
     shadow.appendChild(pill);
     document.documentElement.appendChild(host);
     setTimeout(() => host.remove(), 2200);
@@ -358,10 +358,10 @@
     const shadow = host.attachShadow({ mode: 'open' });
 
     const themes = {
-      obsidian: { bg: '#0b0e14', surface: '#141923', text: '#e8edf5', muted: '#8c9ab0', accent: '#00e5ff', border: 'rgba(255,255,255,0.1)' },
-      paper:    { bg: '#fafaf9', surface: '#ffffff', text: '#1c1917', muted: '#57534e', accent: '#0284c7', border: 'rgba(0,0,0,0.1)' },
-      sepia:    { bg: '#f6efe2', surface: '#fcf8f0', text: '#2e2418', muted: '#705d47', accent: '#b45309', border: 'rgba(90,65,30,0.14)' },
-      nord:     { bg: '#1e2430', surface: '#262d3d', text: '#eceff4', muted: '#9aa7bd', accent: '#88c0d0', border: 'rgba(255,255,255,0.1)' }
+      obsidian: { bg: '#09090B', surface: '#111114', text: '#FAFAFA', muted: '#71717A', accent: '#22D3EE', border: 'rgba(255,255,255,0.08)' },
+      paper:    { bg: '#FFFFFF', surface: '#FAFAFA', text: '#09090B', muted: '#71717A', accent: '#0E7490', border: 'rgba(9,9,11,0.08)' },
+      sepia:    { bg: '#F6EFE2', surface: '#FCF8F0', text: '#2E2418', muted: '#705D47', accent: '#B45309', border: 'rgba(90,65,30,0.14)' },
+      nord:     { bg: '#181C24', surface: '#202632', text: '#ECEFF4', muted: '#9AA7BD', accent: '#88C0D0', border: 'rgba(255,255,255,0.08)' }
     };
 
     const widths = { narrow: '620px', comfort: '720px', wide: '860px' };
@@ -389,7 +389,7 @@
       .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
       .btn { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:6px 10px; font:600 11.5px/1 -apple-system,sans-serif; }
       .btn:hover { border-color:var(--accent); }
-      .btn-primary { background:var(--accent); color:#05080d; border-color:transparent; font-weight:700; }
+      .btn-primary { background:var(--text); color:var(--bg); border-color:transparent; font-weight:600; }
       .swatch { width:18px; height:18px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
       .swatch.active { border-color:var(--accent); transform:scale(1.1); }
       .article-wrap { margin:0 auto; padding:42px 24px 96px; }
@@ -434,7 +434,7 @@
     controls.className = 'controls';
 
     const themeSwatches = [];
-    for (const [key, color] of [['obsidian', '#0b0e14'], ['paper', '#fafaf9'], ['sepia', '#f6efe2'], ['nord', '#1e2430']]) {
+    for (const [key, color] of [['obsidian', '#09090B'], ['paper', '#FFFFFF'], ['sepia', '#F6EFE2'], ['nord', '#181C24']]) {
       const sw = document.createElement('button');
       sw.className = 'swatch';
       sw.style.background = color;

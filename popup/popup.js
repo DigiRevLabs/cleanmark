@@ -26,12 +26,14 @@ const els = {
 let currentSettings = { ...DEFAULT_SETTINGS };
 let latestExtract = null;
 let activeTabId = null;
+let statusTimer = null;
 
 function showStatus(msg, isError = false) {
   els.statusMsg.textContent = msg;
   els.statusMsg.classList.toggle('error', isError);
   els.statusMsg.classList.remove('hidden');
-  setTimeout(() => els.statusMsg.classList.add('hidden'), 2600);
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => els.statusMsg.classList.add('hidden'), 2600);
 }
 
 async function loadSettings() {
